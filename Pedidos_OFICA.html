@@ -548,7 +548,7 @@
     <div class="row">
       <button class="logo" id="btnAdmin" type="button" title="Modo administrador" aria-pressed="false">ADM</button>
       <div class="titlewrap">
-        <h1>Pedido <span class="appver" id="appver">v234</span></h1>
+        <h1>Pedido <span class="appver" id="appver">v235</span></h1>
         <div class="sub" id="barSub">Nuevo pedido</div>
       </div>
       <div class="invdate" id="invDate" title="Fecha del último inventario cargado"></div>
@@ -20716,7 +20716,7 @@ async function cargarHistorico(){
   HIST_LOADING=true;
   for(let i=0;i<HIST_URLS.length;i++){
     try{
-      const r=await fetch(HIST_URLS[i],{cache:'force-cache'});
+      const r=await fetch(HIST_URLS[i],{cache:'no-store'});
       if(!r.ok) continue;
       const data=await r.json();
       if(data && typeof data==='object'){ HIST=data; HIST_LOADING=false; render(); return; }
@@ -22073,7 +22073,7 @@ async function cargarClientesExtra(){
   mergeClientesEnMemoria(cliExtraLocal());                    // 1) local (instantáneo, sirve offline)
   if(CLI_EXTRA_TRIED) return;
   for(let i=0;i<CLI_EXTRA_URLS.length;i++){                   // 2) publicado (lo que agregaron otros dispositivos)
-    try{ const r=await fetch(CLI_EXTRA_URLS[i],{cache:'force-cache'}); if(!r.ok) continue;
+    try{ const r=await fetch(CLI_EXTRA_URLS[i],{cache:'no-store'}); if(!r.ok) continue;
       const data=await r.json();
       if(data && typeof data==='object' && !Array.isArray(data)){
         mergeClientesEnMemoria(data);
